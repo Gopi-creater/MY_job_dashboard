@@ -1,4 +1,4 @@
-import { Search, SlidersHorizontal, X } from 'lucide-react';
+import { Building2, Search, SlidersHorizontal, X } from 'lucide-react';
 import { STATUS_OPTIONS, domainLabel } from '../utils/format.js';
 
 function Select({ value, onChange, children, label }) {
@@ -26,12 +26,31 @@ export default function FiltersBar({ filters, options, onChange, onReset }) {
             onChange={(e) => set('search')(e.target.value)}
           />
         </div>
-        <Select label="Company" value={filters.company} onChange={set('company')}>
-          <option value="">All Companies</option>
-          {options.companies.map((c) => (
-            <option key={c} value={c}>{c}</option>
-          ))}
-        </Select>
+        <div className="relative">
+          <Building2 className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <input
+            aria-label="Search company"
+            className={`input pl-9 ${filters.company ? 'pr-8' : ''}`}
+            placeholder="Search company…"
+            list="company-options"
+            value={filters.company}
+            onChange={(e) => set('company')(e.target.value)}
+          />
+          {filters.company && (
+            <button
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-slate-400 hover:text-slate-700"
+              onClick={() => set('company')('')}
+              aria-label="Clear company"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
+          <datalist id="company-options">
+            {options.companies.map((c) => (
+              <option key={c} value={c} />
+            ))}
+          </datalist>
+        </div>
         <Select label="Location" value={filters.location} onChange={set('location')}>
           <option value="">All Locations</option>
           {options.locations.map((c) => (

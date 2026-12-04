@@ -271,7 +271,7 @@ function SessionTab() {
         {[
           ['domain', 'Domains', 'fullstack, backend, frontend'],
           ['experienceBands', 'Experience bands', 'zeroThree'],
-          ['locations', 'Locations', 'BENGALURU, CHENNAI'],
+          ['locations', 'Locations', 'BENGALURU, CHENNAI, COIMBATORE, KOCHI, TRIVANDRUM'],
         ].map(([key, label, ph]) => (
           <div key={key}>
             <label className="mb-1 block text-xs font-semibold text-slate-600" htmlFor={`f-${key}`}>

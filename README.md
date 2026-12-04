@@ -49,7 +49,7 @@ Copy-Item D:\gopi\job_project\server\.env.example D:\gopi\job_project\server\.en
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Your login. The account is created (or its password updated) every time the server starts. Only a bcrypt hash is stored. |
 | `JWT_SECRET` | Long random string that signs the login session. |
 | `PROTOCOL_JOBS_COOKIE` | Optional. Your ProtocolJobs browser session (see step 4). Can also be pasted in the app. |
-| `PROTOCOL_JOBS_DOMAINS` / `_EXPERIENCE_BANDS` / `_LOCATIONS` | Search filters sent to ProtocolJobs. Defaults: `fullstack,backend,frontend` / `zeroThree` / `BENGALURU,CHENNAI`. |
+| `PROTOCOL_JOBS_DOMAINS` / `_EXPERIENCE_BANDS` / `_LOCATIONS` | Search filters sent to ProtocolJobs. Defaults: `fullstack,backend,frontend` / `zeroThree` / `BENGALURU,CHENNAI,COIMBATORE,KOCHI,TRIVANDRUM,ERODE` (the ProtocolJobs city codes in Tamil Nadu, Kerala and Karnataka). |
 | `COLLECTION_*` | Page size (max 20), max pages, max run time, delay between pages, retries. |
 
 Credentials live only in `server/.env`, which is git-ignored. The React app never sees them.

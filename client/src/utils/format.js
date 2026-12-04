@@ -7,6 +7,7 @@ export const FRESHNESS_OPTIONS = [
   { value: '72h', label: '72 Hours' },
   { value: '1w', label: '1 Week' },
   { value: '2w', label: '2 Weeks' },
+  { value: 'all', label: 'All time' },
 ];
 export const DEFAULT_FRESHNESS = '5h';
 

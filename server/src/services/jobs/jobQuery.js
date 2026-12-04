@@ -14,7 +14,8 @@ export const jobListQuerySchema = z.object({
   source: z.string().trim().default('protocoljobs'),
   freshness: z.enum([...Object.keys(FRESHNESS_WINDOWS), 'all']).default(DEFAULT_FRESHNESS),
   search: z.string().trim().max(200).optional(),
-  company: csv,
+  // Part of a company name, any case ("kla" finds "KLA Corporation"). Not comma-split: names contain commas.
+  company: z.string().trim().max(120).optional(),
   location: csv,
   domain: csv,
   status: csv.refine((arr) => arr.every((s) => APPLICATION_STATUSES.includes(s)), 'Unknown status'),
@@ -58,7 +59,7 @@ export function buildJobFilter(q, { now = Date.now(), includeStatus = true } = {
       });
     }
   }
-  if (q.company?.length) filter['derived.companyName'] = { $in: q.company };
+  if (q.company) filter['derived.companyName'] = { $regex: escapeRegex(q.company), $options: 'i' };
   if (q.location?.length) filter['derived.cities'] = { $in: q.location };
   if (q.domain?.length) filter['derived.domain'] = { $in: q.domain };
   if (includeStatus && q.status?.length) filter['applicationTracking.status'] = { $in: q.status };

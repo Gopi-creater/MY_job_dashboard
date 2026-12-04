@@ -36,6 +36,7 @@ export default function ProtocolAIPage() {
   const [confirmDelete, setConfirmDelete] = useState(null);
   const [showSummary, setShowSummary] = useState(true);
   const debouncedSearch = useDebounce(filters.search, 350);
+  const debouncedCompany = useDebounce(filters.company, 350);
   const requestId = useRef(0);
 
   // Filters shared by the matched list and the Unmatched box.
@@ -44,7 +45,7 @@ export default function ProtocolAIPage() {
       freshness,
       sort: filters.sort,
       search: debouncedSearch || undefined,
-      company: filters.company || undefined,
+      company: debouncedCompany.trim() || undefined,
       location: filters.location || undefined,
       domain: filters.domain || undefined,
       status: filters.status || undefined,
@@ -52,7 +53,7 @@ export default function ProtocolAIPage() {
       label: filters.label || undefined,
       runId: filters.runId || undefined,
     }),
-    [freshness, filters.sort, debouncedSearch, filters.company, filters.location, filters.domain, filters.status, filters.minMatch, filters.label, filters.runId]
+    [freshness, filters.sort, debouncedSearch, debouncedCompany, filters.location, filters.domain, filters.status, filters.minMatch, filters.label, filters.runId]
   );
   const params = useMemo(() => ({ ...baseParams, scope: 'matched', page, limit: PAGE_SIZE }), [baseParams, page]);
 
@@ -199,6 +200,7 @@ export default function ProtocolAIPage() {
   };
 
   const freshnessLabel = FRESHNESS_OPTIONS.find((o) => o.value === freshness)?.label.toLowerCase();
+  const windowPhrase = freshness === 'all' ? 'stored' : `posted in the last ${freshnessLabel}`;
   const w = stats?.window;
 
   return (
@@ -291,7 +293,7 @@ export default function ProtocolAIPage() {
         ) : !data.items.length ? (
           <div className="card flex flex-col items-center gap-2 p-10 text-center">
             <BarChart3 className="h-8 w-8 text-slate-300" />
-            <p className="font-semibold text-slate-800">No matched jobs posted in the last {freshnessLabel}</p>
+            <p className="font-semibold text-slate-800">No matched jobs {windowPhrase}</p>
             <p className="max-w-md text-sm text-slate-500">
               {w && stats?.allTime?.total
                 ? 'Try a wider time window or clear the filters.'
@@ -319,8 +321,8 @@ export default function ProtocolAIPage() {
             <p className="font-bold text-slate-900">Quick Insights</p>
             <p className="text-sm text-slate-600">
               {w.total
-                ? `You have ${fmt(w.strong)} strong and ${fmt(w.moderate)} moderate matches among ${fmt(w.total)} matched jobs posted in the last ${freshnessLabel} (${fmt(w.unmatched)} more in Unmatched). ${fmt(w.applied)} applied, ${fmt(w.inProgress)} in progress, ${fmt(w.new)} not reviewed yet.`
-                : `No jobs posted in the last ${freshnessLabel} yet. ${fmt(stats.allTime.total)} jobs stored in total.`}
+                ? `You have ${fmt(w.strong)} strong and ${fmt(w.moderate)} moderate matches among ${fmt(w.total)} matched jobs ${windowPhrase} (${fmt(w.unmatched)} more in Unmatched). ${fmt(w.applied)} applied, ${fmt(w.inProgress)} in progress, ${fmt(w.new)} not reviewed yet.`
+                : `No jobs ${windowPhrase} yet. ${fmt(stats.allTime.total)} jobs stored in total.`}
             </p>
           </div>
           <BarChart3 className="hidden h-10 w-10 text-brand-400 sm:block" />

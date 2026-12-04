@@ -27,13 +27,17 @@ export function parseExperienceBand(band) {
 export function experienceRange(job) {
   const bands = Array.isArray(job.experienceBands) ? job.experienceBands : [];
   const ranges = bands.map(parseExperienceBand).filter(Boolean);
-  // Prefer the explicit min/max the API provides (experience: { minValue, maxValue }).
+  // Same rule as the ProtocolJobs site: exact years when the API gives both min and max
+  // (e.g. 2-3), otherwise the experience band (min 2 with no max but band zeroThree shows as 0-3).
   const explicitMin = job.experience?.minValue ?? job.experience?.min ?? job.minExperience ?? job.experienceMin;
   const explicitMax = job.experience?.maxValue ?? job.experience?.max ?? job.maxExperience ?? job.experienceMax;
-  if (Number.isFinite(explicitMin) || Number.isFinite(explicitMax)) {
-    return { min: Number.isFinite(explicitMin) ? explicitMin : null, max: Number.isFinite(explicitMax) ? explicitMax : null };
+  const hasMin = Number.isFinite(explicitMin);
+  const hasMax = Number.isFinite(explicitMax);
+  if (hasMin && hasMax) return { min: explicitMin, max: explicitMax };
+  if (hasMax) return { min: null, max: explicitMax }; // "up to N yrs"
+  if (!ranges.length) {
+    return hasMin || hasMax ? { min: hasMin ? explicitMin : null, max: hasMax ? explicitMax : null } : { min: null, max: null };
   }
-  if (!ranges.length) return { min: null, max: null };
   // Several bands are listed (e.g. zeroOne + zeroThree): the job accepts the union.
   const min = Math.min(...ranges.map((r) => r.min));
   const max = ranges.some((r) => r.max === null) ? null : Math.max(...ranges.map((r) => r.max));

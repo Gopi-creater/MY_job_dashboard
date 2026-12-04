@@ -59,7 +59,7 @@ export const config = {
       domain: list(process.env.PROTOCOL_JOBS_DOMAINS, 'fullstack,backend,frontend'),
       experienceBands: list(process.env.PROTOCOL_JOBS_EXPERIENCE_BANDS, 'zeroThree'),
       jobFreshness: [],
-      locations: list(process.env.PROTOCOL_JOBS_LOCATIONS, 'BENGALURU,CHENNAI'),
+      locations: list(process.env.PROTOCOL_JOBS_LOCATIONS, 'BENGALURU,CHENNAI,COIMBATORE,KOCHI,TRIVANDRUM,ERODE'),
     },
   },
 
